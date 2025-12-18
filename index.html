@@ -1,0 +1,88 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Green Yard Services | Greater Manchester</title>
+  <style>
+    body {margin:0;font-family:Arial,Helvetica,sans-serif;background:#f4f7f4;color:#333}
+    header {background:#2f6b3f;color:#fff;padding:20px;text-align:center}
+    section {padding:40px;max-width:1000px;margin:auto}
+    h2 {color:#2f6b3f}
+    .card {background:#fff;padding:20px;margin:15px 0;border-radius:8px;box-shadow:0 2px 6px rgba(0,0,0,.1)}
+    label {display:block;margin:10px 0}
+    input, textarea, select {width:100%;padding:10px;border-radius:6px;border:1px solid #ccc}
+    button {background:#2f6b3f;color:#fff;padding:15px 25px;border:none;border-radius:8px;font-size:16px;cursor:pointer}
+    button:hover {background:#255531}
+    footer {background:#1f3d28;color:#fff;text-align:center;padding:20px}
+    .whatsapp {position:fixed;right:20px;bottom:20px;background:#25d366;color:#fff;padding:15px 18px;border-radius:50%;font-size:22px;text-decoration:none}
+  </style>
+</head>
+<body>
+<header>
+  <h1>Green Yard Services</h1>
+  <p>Professional Garden & Yard Services in Greater Manchester</p>
+</header><section>
+  <h2>Our Services</h2>
+  <div class="card">
+    <ul>
+      <li>Lawn Mowing</li>
+      <li>Garden Cleaning (Regular & Heavy)</li>
+      <li>Tree & Weed Removal</li>
+      <li>Tree & Flower Planting</li>
+      <li>Design & Landscaping (Consultation)</li>
+    </ul>
+  </div>
+</section><section>
+  <h2>Order Online (Price Estimate)</h2>
+  <div class="card">
+    <label>Garden size (m²)
+      <input type="number" id="size" />
+    </label><label><input type="checkbox" id="mowing" /> Lawn Mowing</label>
+
+<label>Garden Cleaning
+  <select id="cleaning">
+    <option value="0">None</option>
+    <option value="0.6">Regular Cleaning</option>
+    <option value="1.5">Heavy Cleaning</option>
+  </select>
+</label>
+
+<label><input type="checkbox" /> Tree & Weed Removal (Consultation)</label>
+<label><input type="checkbox" /> Tree / Flower Planting (Consultation)</label>
+<label><input type="checkbox" /> Design & Landscaping (Consultation)</label>
+
+<h3>Your Address</h3>
+<input placeholder="House Number" />
+<input placeholder="Street" />
+<input placeholder="City" />
+<input placeholder="Postcode" />
+
+<textarea placeholder="Extra notes"></textarea>
+
+<p><strong>Estimated Price: £<span id="price">0</span></strong></p>
+<p><em>All prices are approximate and may vary depending on actual conditions.</em></p>
+
+<button onclick="sendWhatsApp()">Send Order via WhatsApp</button>
+
+  </div>
+</section><footer>
+  <p>📍 Greater Manchester | 📞 07397 657070</p>
+  <p>📧 GreenYardServicesmcr@gmail.com</p>
+</footer><a class="whatsapp" href="https://wa.me/447397657070" target="_blank">💬</a>
+
+<script>
+  function calculate() {
+    const size = Number(document.getElementById('size').value);
+    const mowing = document.getElementById('mowing').checked ? size * 0.9 : 0;
+    const cleaning = Number(document.getElementById('cleaning').value) * size;
+    document.getElementById('price').innerText = (mowing + cleaning).toFixed(2);
+  }
+  document.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',calculate));
+
+  function sendWhatsApp() {
+    const price = document.getElementById('price').innerText;
+    const msg = `Hello, I would like to place a garden service order. Estimated price: £${price}.`;
+    window.open('https://wa.me/447397657070?text=' + encodeURIComponent(msg));
+  }
+</script></body>
+</html>
